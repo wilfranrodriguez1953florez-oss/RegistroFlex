@@ -112,8 +112,7 @@ async function ConsultaDatosPersonalesActualizar(req, res) {
 
 async function ConsultaDatosPersonalesActualizaradmin(req, res) {
 
-    const IdUsuario = req.body.ID ?? null; // ✅ fix undefined
-    console.log('ID recibido:', IdUsuario); // ✅ agrega esto
+    const IdUsuario = req.body.ID ?? null; 
 
     let connection; // ✅ fix connection scope
     try {
@@ -350,11 +349,10 @@ async function Actualizarfoto(req, res) {
     const IdUser = req.body.IdUser;
     const file = req.file;
 
-    console.log('ID del Usuario:', IdUser);
-    console.log('Archivo:', file);
+    
 
     if (!IdUser || !file) {
-        console.log('Datos faltantes: ', { IdUser, file });
+       
         return res.status(400).json({ status: 'Error', message: 'Faltan datos' });
     }
 
@@ -368,14 +366,14 @@ async function Actualizarfoto(req, res) {
             database: process.env.DB_NAME
         });
 
-        console.log('Conexión a la base de datos establecida');
+      
 
         const [result] = await connection.query(
             'UPDATE datos_usuarios SET Foto = ? WHERE id_usuario = ?',
             [file.buffer, IdUser]
         );
 
-        console.log('Resultado de la consulta:', result);
+        
 
         if (result.affectedRows > 0) {
             res.json({ status: 'Success', message: 'Foto actualizada correctamente' });
@@ -392,116 +390,6 @@ async function Actualizarfoto(req, res) {
     }
     
 }
-/*
-
-async function CrearUsuarioNuevo(req, res) {
-
-    const {
-        NombreUser,
-        ApellidoUser,
-        EdadUser,
-        PaisUser
-        FechaNacimientoUser,
-        ResidenciaUser,
-        TipoDocumentoUser,
-        NumerCedulaUser,
-        TelefonoUser,
-        CorreoUser,
-        PasswordUser
-    } = req.body;
-
-    console.log("Datos recibidos:", req.body);
-
-    if (
-        !NombreUser ||
-        !ApellidoUser ||
-        !EdadUser ||
-        !PaisUser ||
-        !FechaNacimientoUser ||
-        !ResidenciaUser ||
-        !TipoDocumentoUser ||
-        !NumerCedulaUser ||
-        !TelefonoUser ||
-        !CorreoUser ||
-        !PasswordUser
-    ) {
-        return res.status(400).json({
-            status: "Error",
-            message: "Faltan datos obligatorios"
-        });
-    }
-
-    let connection;
-
-    try {
-
-        connection = await mysql.createConnection({
-            host: process.env.DB_HOST,
-            user: process.env.DB_USER,
-            password: process.env.DB_PASSWORD,
-            database: process.env.DB_NAME
-        });
-
-        console.log("Conectado a la base de datos");
-
-        const [result] = await connection.query(
-            `INSERT INTO datos_usuarios
-(Nombre, 
-Apellidos, 
-Edad, 
-id_pais )
-VALUES (?, ?, ?, ?)`,
-            [
-                NombreUser,
-                ApellidoUser,
-                EdadUser,
-                PaisUser
-                FechaNacimientoUser,
-                ResidenciaUser,
-                TipoDocumentoUser,
-                NumerCedulaUser,
-                TelefonoUser,
-                CorreoUser,
-                PasswordUser
-            ]
-        );
-fecha_nacimiento, 
-id_recidencia, 
-cedula, 
-id_tipoDocumento, 
-telefono, 
-correo
-        console.log("Resultado del INSERT:", result);
-
-        if (result.affectedRows > 0) {
-            res.json({
-                status: "Success",
-                message: "Usuario creado correctamente"
-            });
-        } else {
-            res.status(400).json({
-                status: "Error",
-                message: "No se pudo crear el usuario"
-            });
-        }
-
-    } catch (error) {
-
-        console.error("Error al crear usuario:", error.message);
-
-        res.status(500).json({
-            status: "Error",
-            message: "Error en el servidor"
-        });
-
-    } finally {
-
-        if (connection) {
-            await connection.end();
-        }
-
-    }
-}*/
 
 async function CrearUsuarioNuevo(req, res) {
 
@@ -509,7 +397,7 @@ async function CrearUsuarioNuevo(req, res) {
             TipoDocumentoUser, TelefonoUser, NumerCedulaUser, ResidenciaUser, FechaNacimientoUser, PasswordUser
      } = req.body;
 
-    console.log("Datos recibidos:", req.body);
+    
 
     // Validación básica
     if (!NombreUser || !ApellidoUser || !EdadUser || !PaisUser) {
@@ -531,7 +419,7 @@ async function CrearUsuarioNuevo(req, res) {
             database: process.env.DB_NAME
         });
 
-        console.log("Conectado a la base de datos");
+        
         const passwordHash = await bcryptjs.hash(PasswordUser, 10);
 
         // Consulta INSERT
@@ -567,7 +455,7 @@ idUsuarioCreado,
 ]
 );
 
-        console.log("Resultado del INSERT:", result);
+        
 
         if (result.affectedRows > 0) {
             return res.json({
@@ -619,7 +507,7 @@ async function ConsultarUsuarios(req, res) {
             'LEFT JOIN datos_pais dp ON du.id_pais = dp.id_pais ' +
             'LEFT JOIN datos_recidencia dr ON du.id_recidencia = dr.id_recidencia ' +
             'LEFT JOIN datos_tipodocumento dt ON du.id_tipoDocumento = dt.id_tipoDocumento'
-            // ✅ Sin WHERE — trae todos los registros
+           
         );
 
         if (DataUsuarios.length > 0) {
